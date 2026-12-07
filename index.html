@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Estudo Foco — Organize seus estudos antes das provas</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M9 10l2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <h1>Estudo Foco</h1>
+          <p class="subtitle">Organize o que estudar antes das provas</p>
+        </div>
+      </div>
+
+      <div class="stats-bar" aria-label="Resumo das tarefas">
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-pending">0</span>
+          <span class="stat-label">Pendentes</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-value" id="stat-done">0</span>
+          <span class="stat-label">Concluídas</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="card form-card" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-title">Nova tarefa de estudo</h2>
+
+        <form id="task-form" class="task-form" novalidate>
+          <div class="field-group">
+            <label for="subject-input">Matéria</label>
+            <input
+              id="subject-input"
+              name="subject"
+              type="text"
+              placeholder="Ex.: Banco de Dados"
+              maxlength="80"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="topic-input">Assunto</label>
+            <input
+              id="topic-input"
+              name="topic"
+              type="text"
+              placeholder="Ex.: Praticar consultas com JOIN"
+              maxlength="160"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="deadline-input">Data limite</label>
+            <input
+              id="deadline-input"
+              name="deadline"
+              type="date"
+              required
+            />
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+            Adicionar tarefa
+          </button>
+        </form>
+      </section>
+
+      <section class="card list-card" aria-labelledby="list-heading">
+        <div class="list-header">
+          <div>
+            <h2 id="list-heading" class="section-title">Suas tarefas</h2>
+            <p class="list-hint">Ordenadas pelo prazo mais próximo</p>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filtrar tarefas">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              <span>Todas</span>
+              <span class="filter-count" id="count-all">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="pending" role="tab" aria-selected="false">
+              <span>Pendentes</span>
+              <span class="filter-count" id="count-pending">0</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+              <span>Concluídas</span>
+              <span class="filter-count" id="count-completed">0</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="storage-warning" class="storage-warning" role="status" hidden>
+          O armazenamento local do navegador está indisponível. As tarefas ficarão salvas apenas enquanto esta aba estiver aberta.
+        </p>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">Nenhuma tarefa por aqui</p>
+          <p id="empty-description" class="empty-description">
+            Cadastre sua primeira matéria e assunto para começar a se preparar para as provas.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+    <button type="button" id="toast-undo" class="toast-undo-btn" hidden>Desfazer</button>
+  </div>
+</body>
+</html>
